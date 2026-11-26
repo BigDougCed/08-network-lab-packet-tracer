@@ -1,25 +1,32 @@
-# 08 – Network Lab (Cisco Packet Tracer)
+<p align="center"><img src="assets/banner.svg" alt="Network Lab" width="100%"></p>
 
-> 🇩🇪 **Kurzfassung:** Firmennetz der fiktiven *NordLicht Handel GmbH* in **Cisco Packet Tracer**: 6 VLANs (Büro, Vertrieb, Lager, Gäste, Server, Management), Inter-VLAN-Routing (Router-on-a-Stick), DHCP, NAT ins Internet, ACLs (Gäste-WLAN und Lager vom Büronetz getrennt), Port-Security, DHCP-Snooping und SSH-Zugang. Dazu **4 dokumentierte Fehlerszenarien** mit Analyse per `show`-Befehlen. Alle Konfigurationen liegen als Textdateien im Repo.
+<p align="center"><img src="https://img.shields.io/badge/Cisco_IOS-1BA0D7?style=flat-square&logo=cisco&logoColor=white" alt="Cisco IOS"> <img src="https://img.shields.io/badge/Packet_Tracer-1BA0D7?style=flat-square&logo=cisco&logoColor=white" alt="Packet Tracer"></p>
 
-## 🗺️ Topology
+> [!NOTE]
+> **Kurzfassung (DE):** Firmennetz der fiktiven *NordLicht Handel GmbH* in **Cisco Packet Tracer**: 6 VLANs (Büro, Vertrieb, Lager, Gäste, Server, Management), Inter-VLAN-Routing (Router-on-a-Stick), DHCP, NAT ins Internet, ACLs (Gäste-WLAN und Lager vom Büronetz getrennt), Port-Security, DHCP-Snooping und SSH-Zugang. Dazu **4 dokumentierte Fehlerszenarien** mit Analyse per `show`-Befehlen. Alle Konfigurationen liegen als Textdateien im Repo.
+
+## Topology
+```mermaid
+flowchart TB
+    SRV["Internet server<br/>198.51.100.10"] --- ISP["ISP router"]
+    ISP ---|"203.0.113.0/30"| R1["R1 · ISR 2911<br/>Router-on-a-stick · DHCP · NAT · ACLs"]
+    R1 ===|"802.1Q trunk · native VLAN 999"| SW1["SW1 · 2960 · office floor"]
+    SW1 ===|"trunk: VLAN 30, 40, 99"| SW2["SW2 · 2960 · warehouse"]
+    SW1 --- V10["VLAN 10 · Office<br/>10.20.10.0/24"]
+    SW1 --- V20["VLAN 20 · Sales<br/>10.20.20.0/24"]
+    SW1 --- V50["VLAN 50 · Servers<br/>DC01 / DNS 10.20.50.10"]
+    SW1 --- V40a["VLAN 40 · Guest AP"]
+    SW2 --- V30["VLAN 30 · Warehouse<br/>10.20.30.0/24"]
+    SW2 --- V40b["VLAN 40 · Guest AP"]
+    classDef core fill:#0B1F3A,stroke:#5FB3FF,color:#fff
+    classDef vlan fill:#EAF3FC,stroke:#123B6D,color:#0B1F3A
+    classDef guest fill:#FFF4E5,stroke:#E16E2C,color:#5A2D0C
+    class R1,SW1,SW2,ISP core
+    class V10,V20,V30,V50 vlan
+    class V40a,V40b guest
 ```
-                        [ ISP ]──[ "Internet" server 198.51.100.10 ]
-                           │ 203.0.113.1/30
-                           │
-                   G0/1 203.0.113.2/30 (NAT outside)
-                        [ R1 ]  router-on-a-stick, DHCP, NAT, ACLs
-                   G0/0 │ 802.1Q trunk (native VLAN 999)
-                        │
-               Gi0/1 [ SW1 ] Gi0/2 ───── trunk ───── Gi0/1 [ SW2 ]
-               (office floor)                      (warehouse)
-        ┌──────┬───────┼─────────┬──────┐         ┌──────┴──────┐
-     Fa0/1-8 Fa0/9-16 Fa0/17-18 Fa0/19  Fa0/20-24   Fa0/1-12   Fa0/13
-     Office  Sales    Servers   Guest   unused     Warehouse   Guest AP
-     VLAN10  VLAN20   VLAN50    AP V40  (shut)     VLAN30      VLAN40
-```
 
-## 📋 Addressing plan
+## Addressing plan
 | VLAN | Name | Subnet | Gateway (R1) | DHCP range | Notes |
 |---|---|---|---|---|---|
 | 10 | OFFICE | 10.20.10.0/24 | 10.20.10.1 | .21–.254 | Management, Accounting, IT |
@@ -31,7 +38,7 @@
 | 998 | PARKING | – | – | – | Unused ports |
 | 999 | NATIVE | – | – | – | Native VLAN on trunks, carries no users |
 
-## ⚙️ Configurations
+## Configurations
 | Device | File | Highlights |
 |---|---|---|
 | R1 (ISR 2911) | [configs/R1.txt](configs/R1.txt) | Subinterfaces, DHCP pools, NAT overload, ACLs `GUEST-IN` and `WAREHOUSE-IN`, SSH |
@@ -41,7 +48,7 @@
 
 Build guide: [docs/build-guide.md](docs/build-guide.md) · Test plan: [docs/test-plan.md](docs/test-plan.md)
 
-## 🔍 Troubleshooting scenarios
+## Troubleshooting scenarios
 | # | Symptom | Cause | Key commands |
 |---|---|---|---|
 | [T1](docs/troubleshooting.md#t1--new-sales-pc-gets-169254xx) | New Sales PC gets 169.254.x.x | Port left in VLAN 1 / VLAN missing on trunk | `show vlan brief`, `show interfaces trunk` |
@@ -49,7 +56,7 @@ Build guide: [docs/build-guide.md](docs/build-guide.md) · Test plan: [docs/test
 | [T3](docs/troubleshooting.md#t3--port-dead-after-someone-plugged-in-a-small-switch) | Port dead after someone plugged in a small switch | Port-security / BPDU Guard → err-disabled | `show interfaces status err-disabled`, `show port-security int` |
 | [T4](docs/troubleshooting.md#t4--websites-dont-load-but-ping-to-an-ip-works) | Ping to IP works, websites don't load | Wrong DNS server in DHCP pool | `ipconfig /all`, `show run \| sec dhcp` |
 
-## ✅ Proof
+## Lab evidence
 - [ ] Topology screenshot → `screenshots/topology.png`
 - [ ] `show vlan brief` on SW1 → `screenshots/show-vlan.png`
 - [ ] `show ip nat translations` after browsing → `screenshots/nat.png`
@@ -57,8 +64,9 @@ Build guide: [docs/build-guide.md](docs/build-guide.md) · Test plan: [docs/test
 - [ ] SSH from Office PC to SW1 works, from Sales PC is refused → `screenshots/ssh-acl.png`
 - [ ] The `.pkt` file → `NordLicht-Network.pkt`
 
-## 🧰 Skills shown
+## Skills shown
 VLANs & 802.1Q trunking · inter-VLAN routing · DHCP · NAT/PAT · standard & extended ACLs · port-security · STP PortFast/BPDU Guard · DHCP snooping · SSH hardening · structured network troubleshooting (OSI bottom-up)
 
 ---
-← [07 Knowledge base](https://github.com/BigDougCed/07-it-knowledge-base) · [Portfolio](https://github.com/BigDougCed) · [09 Linux, monitoring & backup](https://github.com/BigDougCed/09-linux-monitoring-backup) →
+
+<p align="center"><sub><a href="https://github.com/BigDougCed/07-it-knowledge-base">07 Knowledge base</a> &nbsp;·&nbsp; <a href="https://github.com/BigDougCed">Portfolio</a> &nbsp;·&nbsp; <a href="https://github.com/BigDougCed/09-linux-monitoring-backup">09 Linux, monitoring &amp; backup</a></sub></p>
