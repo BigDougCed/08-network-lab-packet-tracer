@@ -1,0 +1,69 @@
+# Troubleshooting scenarios
+
+Method: **bottom-up through the OSI layers**. Physical/link → VLAN → IP/gateway → routing/NAT → DNS → application. Each scenario was created by deliberately breaking the working lab.
+
+---
+
+## T1 – New Sales PC gets 169.254.x.x
+**Break it:** on SW1, `interface fa0/16` → `switchport access vlan 1` (or remove VLAN 20 from the trunk: `switchport trunk allowed vlan remove 20` on Gi0/1).
+
+| Step | Command | Finding |
+|---|---|---|
+| 1 | PC: `ipconfig` | 169.254.x.x → no DHCP answer |
+| 2 | SW1: `show interfaces fa0/16 status` | Link up, **VLAN 1** instead of 20 |
+| 3 | SW1: `show vlan brief` | Fa0/16 listed under VLAN 1 |
+| 4 | (trunk variant) `show interfaces trunk` | VLAN 20 missing in *allowed and active* |
+
+**Fix:** `switchport access vlan 20` (or `switchport trunk allowed vlan add 20`), then on the PC `ipconfig /renew`.
+**Lesson:** an APIPA address almost always means "no DHCP reply", so check the VLAN path before the DHCP server.
+
+---
+
+## T2 – Warehouse has no internet, everything internal works
+**Break it:** on R1, `interface g0/0.30` → `no ip nat inside`.
+
+| Step | Command | Finding |
+|---|---|---|
+| 1 | Warehouse PC: `ping 10.20.50.10` | OK → VLAN, gateway, routing fine |
+| 2 | Warehouse PC: `ping 198.51.100.10` | Fails |
+| 3 | Office PC: same ping | OK → ISP link fine, problem is specific to VLAN 30 |
+| 4 | R1: `show ip nat translations` while warehouse pings | No entries from 10.20.30.x |
+| 5 | R1: `show run interface g0/0.30` | `ip nat inside` missing |
+
+**Fix:** `ip nat inside` on g0/0.30.
+**Lesson:** compare a working and a broken segment, and the difference points to the cause.
+
+---
+
+## T3 – Port dead after someone plugged in a small switch
+**Break it:** connect a 2960 to SW1 Fa0/3 (BPDU Guard), or 3+ PCs via a hub to Fa0/4 with violation mode `shutdown`.
+
+| Step | Command | Finding |
+|---|---|---|
+| 1 | SW1: `show interfaces status err-disabled` | Fa0/3 err-disabled, reason *bpduguard* |
+| 2 | SW1: `show port-security interface fa0/4` | Violation count > 0, last source MAC |
+| 3 | SW1: `show logging` | `%SPANTREE-2-BLOCK_BPDUGUARD` / `%PORT_SECURITY-2-PSECURE_VIOLATION` |
+
+**Fix:** remove the unauthorised device, then
+```
+interface fa0/3
+ shutdown
+ no shutdown
+```
+(Optional: `errdisable recovery cause bpduguard` + `errdisable recovery interval 300` for automatic recovery.)
+**Lesson:** the security feature worked as designed. Talk to the user about why private switches are not allowed, and document it in the ticket.
+
+---
+
+## T4 – Websites don't load, but ping to an IP works
+**Break it:** on R1 `ip dhcp pool VLAN20-SALES` → `dns-server 10.20.50.99`; Sales PC `ipconfig /release` + `/renew`.
+
+| Step | Command | Finding |
+|---|---|---|
+| 1 | Sales PC: `ping 198.51.100.10` | OK → routing and NAT fine |
+| 2 | Sales PC: `nslookup www.example.lab` | Timeout, server 10.20.50.99 |
+| 3 | Sales PC: `ipconfig /all` | DNS server **10.20.50.99** (doesn't exist) |
+| 4 | R1: `show running-config \| section dhcp` | Wrong `dns-server` in VLAN20 pool |
+
+**Fix:** `dns-server 10.20.50.10` in the pool, PC renews the lease.
+**Lesson:** "IP works, names don't" = DNS. Same pattern as ticket [INC-1004](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad/blob/main/tickets/INC-1004-wrong-dns.md), there caused by a manual setting on the client.

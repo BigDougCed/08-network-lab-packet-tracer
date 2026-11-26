@@ -1,0 +1,30 @@
+! =====================================================================
+! ISP - simulated internet provider (Cisco ISR 2911 in Packet Tracer)
+! Gi0/0 -> R1 (customer), Gi0/1 -> "Internet" server 198.51.100.10
+! The server runs HTTP + DNS (record www.example.lab -> 198.51.100.10)
+! No route back to 10.20.0.0/16 is needed: R1 translates everything to 203.0.113.2
+! =====================================================================
+enable
+configure terminal
+hostname ISP
+no ip domain-lookup
+!
+interface GigabitEthernet0/0
+ description Customer NordLicht
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Internet services
+ ip address 198.51.100.1 255.255.255.0
+ no shutdown
+!
+end
+write memory
+!
+! "Internet" server (Server-PT): IP 198.51.100.10/24, gateway 198.51.100.1
+!   Services > HTTP: on (default page)
+!   Services > DNS: on, A record www.example.lab -> 198.51.100.10
+! DC01 / DNS server in VLAN 50 (Server-PT): IP 10.20.50.10/24, gateway 10.20.50.1
+!   Services > DNS: A records dc01.corp.nordlicht.internal -> 10.20.50.10,
+!                   www.example.lab -> 198.51.100.10 (simulates forwarding)
