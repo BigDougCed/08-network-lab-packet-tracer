@@ -3,7 +3,7 @@
 <p align="center"><img src="https://img.shields.io/badge/Cisco_IOS-1BA0D7?style=flat-square&logo=cisco&logoColor=white" alt="Cisco IOS"> <img src="https://img.shields.io/badge/Packet_Tracer-1BA0D7?style=flat-square&logo=cisco&logoColor=white" alt="Packet Tracer"></p>
 
 > [!NOTE]
-> **Kurzfassung (DE):** Firmennetz der fiktiven *NordLicht Handel GmbH* in **Cisco Packet Tracer**: 6 VLANs (Büro, Vertrieb, Lager, Gäste, Server, Management), Inter-VLAN-Routing (Router-on-a-Stick), DHCP, NAT ins Internet, ACLs (Gäste-WLAN und Lager vom Büronetz getrennt), Port-Security, DHCP-Snooping und SSH-Zugang. Dazu **4 dokumentierte Fehlerszenarien** mit Analyse per `show`-Befehlen. Alle Konfigurationen liegen als Textdateien im Repo.
+> **Kurzfassung (DE):** Firmennetz der fiktiven *Northwind Handel GmbH* in **Cisco Packet Tracer**: 6 VLANs (Büro, Vertrieb, Lager, Gäste, Server, Management), Inter-VLAN-Routing (Router-on-a-Stick), DHCP, NAT ins Internet, ACLs (Gäste-WLAN und Lager vom Büronetz getrennt), Port-Security, DHCP-Snooping und SSH-Zugang. Dazu **4 dokumentierte Fehlerszenarien** mit Analyse per `show`-Befehlen. Alle Konfigurationen liegen als Textdateien im Repo.
 
 ## Topology
 ```mermaid
@@ -14,7 +14,7 @@ flowchart TB
     SW1 ===|"trunk: VLAN 30, 40, 99"| SW2["SW2 · 2960 · warehouse"]
     SW1 --- V10["VLAN 10 · Office<br/>10.20.10.0/24"]
     SW1 --- V20["VLAN 20 · Sales<br/>10.20.20.0/24"]
-    SW1 --- V50["VLAN 50 · Servers<br/>DC01 / DNS 10.20.50.10"]
+    SW1 --- V50["VLAN 50 · Servers<br/>NW-DC01 / DNS 10.20.50.10"]
     SW1 --- V40a["VLAN 40 · Guest AP"]
     SW2 --- V30["VLAN 30 · Warehouse<br/>10.20.30.0/24"]
     SW2 --- V40b["VLAN 40 · Guest AP"]
@@ -33,7 +33,7 @@ flowchart TB
 | 20 | SALES | 10.20.20.0/24 | 10.20.20.1 | .21–.254 | |
 | 30 | WAREHOUSE | 10.20.30.0/24 | 10.20.30.1 | .21–.254 | No access to VLAN 10 |
 | 40 | GUEST | 10.20.40.0/24 | 10.20.40.1 | .21–.254 | Internet only, public DNS |
-| 50 | SERVERS | 10.20.50.0/24 | 10.20.50.1 | static | DC01 / DNS 10.20.50.10 |
+| 50 | SERVERS | 10.20.50.0/24 | 10.20.50.1 | static | NW-DC01 / DNS 10.20.50.10 |
 | 99 | MGMT | 10.20.99.0/24 | 10.20.99.1 | static | SW1 .2, SW2 .3, SSH only from VLAN 10 |
 | 998 | PARKING | – | – | – | Unused ports |
 | 999 | NATIVE | – | – | – | Native VLAN on trunks, carries no users |
@@ -62,7 +62,7 @@ Build guide: [docs/build-guide.md](docs/build-guide.md) · Test plan: [docs/test
 - [ ] `show ip nat translations` after browsing → `screenshots/nat.png`
 - [ ] Guest PC: ping to 10.20.10.x fails, web page on 198.51.100.10 works → `screenshots/guest-acl.png`
 - [ ] SSH from Office PC to SW1 works, from Sales PC is refused → `screenshots/ssh-acl.png`
-- [ ] The `.pkt` file → `NordLicht-Network.pkt`
+- [ ] The `.pkt` file → `Northwind-Network.pkt`
 
 ## Skills shown
 VLANs & 802.1Q trunking · inter-VLAN routing · DHCP · NAT/PAT · standard & extended ACLs · port-security · STP PortFast/BPDU Guard · DHCP snooping · SSH hardening · structured network troubleshooting (OSI bottom-up)

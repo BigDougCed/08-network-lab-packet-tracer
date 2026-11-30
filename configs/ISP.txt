@@ -10,7 +10,7 @@ hostname ISP
 no ip domain-lookup
 !
 interface GigabitEthernet0/0
- description Customer NordLicht
+ description Customer Northwind
  ip address 203.0.113.1 255.255.255.252
  no shutdown
 !
@@ -25,6 +25,6 @@ write memory
 ! "Internet" server (Server-PT): IP 198.51.100.10/24, gateway 198.51.100.1
 !   Services > HTTP: on (default page)
 !   Services > DNS: on, A record www.example.lab -> 198.51.100.10
-! DC01 / DNS server in VLAN 50 (Server-PT): IP 10.20.50.10/24, gateway 10.20.50.1
-!   Services > DNS: A records dc01.corp.nordlicht.internal -> 10.20.50.10,
+! NW-DC01 / DNS server in VLAN 50 (Server-PT): IP 10.20.50.10/24, gateway 10.20.50.1
+!   Services > DNS: A records nw-dc01.corp.northwind.internal -> 10.20.50.10,
 !                   www.example.lab -> 198.51.100.10 (simulates forwarding)

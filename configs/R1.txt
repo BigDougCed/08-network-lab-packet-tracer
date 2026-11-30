@@ -1,5 +1,5 @@
 ! =====================================================================
-! R1 - NordLicht edge router (Cisco ISR 2911 in Packet Tracer)
+! R1 - Northwind edge router (Cisco ISR 2911 in Packet Tracer)
 ! Router-on-a-stick, DHCP, NAT overload, ACLs, SSH
 ! Replace every CHANGE_ME before use. Never commit real passwords.
 ! =====================================================================
@@ -8,11 +8,11 @@ configure terminal
 !
 hostname R1
 no ip domain-lookup
-ip domain-name nordlicht.lab
+ip domain-name northwind.internal
 service password-encryption
 enable secret CHANGE_ME_ENABLE
 username netadmin privilege 15 secret CHANGE_ME_ADMIN
-banner motd ^Authorized access only - NordLicht IT. All activity is logged.^
+banner motd ^Authorized access only - Northwind IT. All activity is logged.^
 !
 ! ---------- SSH ----------
 crypto key generate rsa general-keys modulus 2048
@@ -112,19 +112,19 @@ ip dhcp pool VLAN10-OFFICE
  network 10.20.10.0 255.255.255.0
  default-router 10.20.10.1
  dns-server 10.20.50.10
- domain-name corp.nordlicht.internal
+ domain-name corp.northwind.internal
 !
 ip dhcp pool VLAN20-SALES
  network 10.20.20.0 255.255.255.0
  default-router 10.20.20.1
  dns-server 10.20.50.10
- domain-name corp.nordlicht.internal
+ domain-name corp.northwind.internal
 !
 ip dhcp pool VLAN30-WAREHOUSE
  network 10.20.30.0 255.255.255.0
  default-router 10.20.30.1
  dns-server 10.20.50.10
- domain-name corp.nordlicht.internal
+ domain-name corp.northwind.internal
 !
 ip dhcp pool VLAN40-GUEST
  network 10.20.40.0 255.255.255.0

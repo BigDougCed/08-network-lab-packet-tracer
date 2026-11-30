@@ -7,11 +7,11 @@ configure terminal
 !
 hostname SW1
 no ip domain-lookup
-ip domain-name nordlicht.lab
+ip domain-name northwind.internal
 service password-encryption
 enable secret CHANGE_ME_ENABLE
 username netadmin privilege 15 secret CHANGE_ME_ADMIN
-banner motd ^Authorized access only - NordLicht IT. All activity is logged.^
+banner motd ^Authorized access only - Northwind IT. All activity is logged.^
 !
 ! ---------- VLANs ----------
 vlan 10
@@ -74,7 +74,7 @@ interface range FastEthernet0/9 - 16
  no shutdown
 !
 interface range FastEthernet0/17 - 18
- description SERVERS (DC01 / DNS)
+ description SERVERS (NW-DC01 / DNS)
  switchport mode access
  switchport access vlan 50
  spanning-tree portfast

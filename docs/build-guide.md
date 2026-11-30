@@ -7,8 +7,8 @@
 | SW1, SW2 | 2960-24TT | 2 |
 | PCs | PC-PT | Office ×2, Sales ×2, Warehouse ×2 |
 | Laptop | Laptop-PT with wireless module | Guest ×1 |
-| Access points | AccessPoint-PT | 2 (SW1 Fa0/19, SW2 Fa0/13), SSID `NordLicht-Guest`, WPA2-PSK |
-| Servers | Server-PT | DC01/DNS (VLAN 50), "Internet" server (behind ISP) |
+| Access points | AccessPoint-PT | 2 (SW1 Fa0/19, SW2 Fa0/13), SSID `Northwind-Guest`, WPA2-PSK |
+| Servers | Server-PT | NW-DC01/DNS (VLAN 50), "Internet" server (behind ISP) |
 
 ## Cabling
 | From | To | Cable |
