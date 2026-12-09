@@ -60,6 +60,9 @@ Build guide: [docs/build-guide.md](docs/build-guide.md) · Test plan: [docs/test
 | [T3](docs/troubleshooting.md#t3--port-dead-after-someone-plugged-in-a-small-switch) | Port dead after someone plugged in a small switch | Port-security / BPDU Guard → err-disabled | `show interfaces status err-disabled`, `show port-security int` |
 | [T4](docs/troubleshooting.md#t4--websites-dont-load-but-ping-to-an-ip-works) | Ping to IP works, websites don't load | Wrong DNS server in DHCP pool | `ipconfig /all`, `show run \| sec dhcp` |
 
+## Windows client troubleshooting
+The help desk side: eight faults on a Windows 11 PC, broken on purpose and fixed, with a bottom-up troubleshooting flowchart → [docs/windows-client](docs/windows-client/README.md).
+
 ## Lab evidence
 - [ ] Topology screenshot → `screenshots/topology.png`
 - [ ] `show vlan brief` on SW1 → `screenshots/show-vlan.png`
