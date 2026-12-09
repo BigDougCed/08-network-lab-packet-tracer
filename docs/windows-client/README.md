@@ -34,6 +34,8 @@ flowchart TB
 | Network | Hyper-V *Default Switch* (NAT to the internet) |
 
 ## Scenarios
+All eight reproduced on 9 December 2026, each with before/after screenshots.
+
 | # | Fault | Status |
 |---|---|---|
 | 1 | [Wrong static IP (home router settings typed in)](01-wrong-static-ip.md) | ✅ reproduced |
@@ -43,7 +45,7 @@ flowchart TB
 | 5 | [Windows Firewall blocks ping](05-firewall-blocks-ping.md) | ✅ reproduced |
 | 6 | [Wrong proxy setting](06-wrong-proxy.md) | ✅ reproduced |
 | 7 | [Duplicate IP address](07-duplicate-ip.md) | ✅ reproduced |
-| 8 | Stale DNS cache / hosts file entry | planned |
+| 8 | [Wrong hosts-file entry / DNS cache](08-hosts-file.md) | ✅ reproduced |
 
 ## Reset to the working state
 ```powershell
