@@ -39,7 +39,7 @@ flowchart TB
 | 1 | [Wrong static IP (home router settings typed in)](01-wrong-static-ip.md) | ✅ reproduced |
 | 2 | [Wrong default gateway](02-wrong-gateway.md) | ✅ reproduced |
 | 3 | Wrong DNS server (see ticket [INC-1004](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad/blob/main/tickets/INC-1004-wrong-dns.md)) | ✅ reproduced in project 06 |
-| 4 | No DHCP answer → 169.254.x.x (APIPA) | planned |
+| 4 | [No DHCP answer → 169.254.x.x (APIPA)](04-no-dhcp-apipa.md) | ✅ reproduced |
 | 5 | Windows Firewall blocks ping / RDP | planned |
 | 6 | Wrong proxy setting | planned |
 | 7 | Duplicate IP address | planned |
