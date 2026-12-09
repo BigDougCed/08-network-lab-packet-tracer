@@ -42,7 +42,7 @@ flowchart TB
 | 4 | [No DHCP answer → 169.254.x.x (APIPA)](04-no-dhcp-apipa.md) | ✅ reproduced |
 | 5 | [Windows Firewall blocks ping](05-firewall-blocks-ping.md) | ✅ reproduced |
 | 6 | [Wrong proxy setting](06-wrong-proxy.md) | ✅ reproduced |
-| 7 | Duplicate IP address | planned |
+| 7 | [Duplicate IP address](07-duplicate-ip.md) | ✅ reproduced |
 | 8 | Stale DNS cache / hosts file entry | planned |
 
 ## Reset to the working state
