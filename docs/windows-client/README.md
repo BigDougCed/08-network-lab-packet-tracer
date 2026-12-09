@@ -41,7 +41,7 @@ flowchart TB
 | 3 | Wrong DNS server (see ticket [INC-1004](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad/blob/main/tickets/INC-1004-wrong-dns.md)) | ✅ reproduced in project 06 |
 | 4 | [No DHCP answer → 169.254.x.x (APIPA)](04-no-dhcp-apipa.md) | ✅ reproduced |
 | 5 | [Windows Firewall blocks ping](05-firewall-blocks-ping.md) | ✅ reproduced |
-| 6 | Wrong proxy setting | planned |
+| 6 | [Wrong proxy setting](06-wrong-proxy.md) | ✅ reproduced |
 | 7 | Duplicate IP address | planned |
 | 8 | Stale DNS cache / hosts file entry | planned |
 
