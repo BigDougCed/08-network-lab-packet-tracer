@@ -66,7 +66,7 @@ The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fix
 ![Health check finding a wrong gateway](screenshots/healthcheck-2-gateway-fail.png)
 
 ## Lab evidence
-- [ ] Topology screenshot → `screenshots/topology.png`
+- [x] Topology → ![Topology](screenshots/topology.png)
 - [ ] `show vlan brief` on SW1 → `screenshots/show-vlan.png`
 - [ ] `show ip nat translations` after browsing → `screenshots/nat.png`
 - [ ] Guest PC: ping to 10.20.10.x fails, web page on 198.51.100.10 works → `screenshots/guest-acl.png`

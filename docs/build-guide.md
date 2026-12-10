@@ -6,9 +6,10 @@
 | R1, ISP | ISR 2911 (or 2901) | 2 |
 | SW1, SW2 | 2960-24TT | 2 |
 | PCs | PC-PT | Office ×2, Sales ×2, Warehouse ×2 |
-| Laptop | Laptop-PT with wireless module | Guest ×1 |
-| Access points | AccessPoint-PT | 2 (SW1 Fa0/19, SW2 Fa0/13), SSID `Northwind-Guest`, WPA2-PSK |
+| Guest PC | PC-PT on SW1 Fa0/19 | ×1 |
 | Servers | Server-PT | NW-DC01/DNS (VLAN 50), "Internet" server (behind ISP) |
+
+**Simplification in my build:** one wired *Guest-PC* on the guest port (SW1 Fa0/19) instead of wireless access points and a laptop. It tests the same guest VLAN, DHCP pool and ACL. Wireless access points are an optional extension.
 
 ## Cabling
 | From | To | Cable |
