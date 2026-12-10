@@ -68,7 +68,11 @@ The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fix
 ## Lab evidence
 - [x] Topology → ![Topology](screenshots/topology.png)
 - [x] `show vlan brief` on SW1 → [screenshot](screenshots/show-vlan.png) (taken before R1 and SW2 were configured: Gi0/1 still in VLAN 1, CDP native-VLAN mismatch with the not-yet-configured SW2)
-- [ ] `show ip nat translations` after browsing → `screenshots/nat.png`
+- [x] R1: all VLAN subinterfaces and the WAN link up/up → [screenshot](screenshots/r1-interfaces.png)
+- [x] Office-PC1 gets 10.20.10.21 / gateway 10.20.10.1 / DNS 10.20.50.10 by DHCP → [screenshot](screenshots/dhcp-office-pc1.png)
+- [x] Inter-VLAN routing: Office-PC1 → NW-DC01 (10.20.50.10), TTL 127 = one router hop
+- [x] Office-PC1 opens `http://www.example.lab` on the "internet" server → [screenshot](screenshots/office-web.png)
+- [x] `show ip nat translations` after browsing: 10.20.10.21 → 203.0.113.2 (PAT) → [screenshot](screenshots/nat.png)
 - [ ] Guest PC: ping to 10.20.10.x fails, web page on 198.51.100.10 works → `screenshots/guest-acl.png`
 - [ ] SSH from Office PC to SW1 works, from Sales PC is refused → `screenshots/ssh-acl.png`
 - [ ] The `.pkt` file → `Northwind-Network.pkt`
