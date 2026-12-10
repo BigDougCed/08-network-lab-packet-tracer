@@ -67,7 +67,7 @@ The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fix
 
 ## Lab evidence
 - [x] Topology → ![Topology](screenshots/topology.png)
-- [ ] `show vlan brief` on SW1 → `screenshots/show-vlan.png`
+- [x] `show vlan brief` on SW1 → [screenshot](screenshots/show-vlan.png) (taken before R1 and SW2 were configured: Gi0/1 still in VLAN 1, CDP native-VLAN mismatch with the not-yet-configured SW2)
 - [ ] `show ip nat translations` after browsing → `screenshots/nat.png`
 - [ ] Guest PC: ping to 10.20.10.x fails, web page on 198.51.100.10 works → `screenshots/guest-acl.png`
 - [ ] SSH from Office PC to SW1 works, from Sales PC is refused → `screenshots/ssh-acl.png`
