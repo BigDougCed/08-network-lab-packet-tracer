@@ -47,6 +47,9 @@ All eight reproduced on 9 December 2026, each with before/after screenshots.
 | 7 | [Duplicate IP address](07-duplicate-ip.md) | ✅ reproduced |
 | 8 | [Wrong hosts-file entry / DNS cache](08-hosts-file.md) | ✅ reproduced |
 
+## One command for all checks
+[`scripts/Test-NetworkHealth.ps1`](../../scripts/Test-NetworkHealth.ps1) runs every check from the flowchart in order and prints a PASS / WARN / FAIL report that can be pasted into a ticket. It is read-only.
+
 ## Reset to the working state
 ```powershell
 Get-NetIPAddress -InterfaceAlias Ethernet -AddressFamily IPv4 | Remove-NetIPAddress -Confirm:$false
