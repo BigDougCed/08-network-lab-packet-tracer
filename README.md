@@ -61,7 +61,9 @@ Build guide: [docs/build-guide.md](docs/build-guide.md) · Test plan: [docs/test
 | [T4](docs/troubleshooting.md#t4--websites-dont-load-but-ping-to-an-ip-works) | Ping to IP works, websites don't load | Wrong DNS server in DHCP pool | `ipconfig /all`, `show run \| sec dhcp` |
 
 ## Windows client troubleshooting
-The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fixed** (wrong static IP, wrong gateway, wrong DNS, no DHCP/APIPA, firewall, proxy, duplicate IP, hosts file), each with before/after screenshots and a bottom-up troubleshooting flowchart → [docs/windows-client](docs/windows-client/README.md).
+The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fixed** (wrong static IP, wrong gateway, wrong DNS, no DHCP/APIPA, firewall, proxy, duplicate IP, hosts file), each with before/after screenshots and a bottom-up troubleshooting flowchart, plus [`Test-NetworkHealth.ps1`](scripts/Test-NetworkHealth.ps1), which runs all the checks in one go and prints a PASS/WARN/FAIL report for the ticket → [docs/windows-client](docs/windows-client/README.md).
+
+![Health check finding a wrong gateway](screenshots/healthcheck-2-gateway-fail.png)
 
 ## Lab evidence
 - [ ] Topology screenshot → `screenshots/topology.png`

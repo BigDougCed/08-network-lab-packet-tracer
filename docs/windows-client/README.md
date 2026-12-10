@@ -48,7 +48,38 @@ All eight reproduced on 9 December 2026, each with before/after screenshots.
 | 8 | [Wrong hosts-file entry / DNS cache](08-hosts-file.md) | ✅ reproduced |
 
 ## One command for all checks
-[`scripts/Test-NetworkHealth.ps1`](../../scripts/Test-NetworkHealth.ps1) runs every check from the flowchart in order and prints a PASS / WARN / FAIL report that can be pasted into a ticket. It is read-only.
+[`scripts/Test-NetworkHealth.ps1`](../../scripts/Test-NetworkHealth.ps1) runs every check from the flowchart in order and prints a PASS / WARN / FAIL report that can be pasted into a ticket (`-OutFile` saves it as text). It is read-only and changes nothing.
+
+| Check | Catches scenario |
+|---|---|
+| Link | cable / adapter |
+| IP address, DHCP, duplicate IP | 1, 4, 7 |
+| Gateway | 2 |
+| Internet by IP (TCP 443) | 2, upstream problems |
+| DNS servers + lookup | 3 |
+| Hosts file | 8 |
+| Proxy (user + WinHTTP) | 6 |
+| Firewall profiles | 5 (firewall turned off) |
+
+**Tested on NW-WS-001, 10 December 2026:**
+
+| Run | State | Result |
+|---|---|---|
+| 1 | Healthy PC | all PASS: *All checks passed* |
+| 2 | Wrong gateway (scenario 2) | DHCP WARN, **Gateway FAIL**, Internet FAIL: *Start with the first FAIL: Gateway* |
+| 3 | Proxy + hosts entry (scenarios 6 + 8) | network PASS, **2 WARN**: *Network works, but 2 warning(s) need a look* |
+| 4 | All of the above at once | 2 FAIL + 3 WARN, still points to the gateway first |
+
+| | |
+|---|---|
+| ![Healthy](../../screenshots/healthcheck-1-healthy.png) | ![Gateway fail](../../screenshots/healthcheck-2-gateway-fail.png) |
+| ![Proxy and hosts warnings](../../screenshots/healthcheck-3-proxy-hosts-warn.png) | ![Multiple faults](../../screenshots/healthcheck-4-multiple-faults.png) |
+
+Run it on a PC:
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+.\Test-NetworkHealth.ps1 -OutFile C:\Scripts\report.txt
+```
 
 ## Reset to the working state
 ```powershell
