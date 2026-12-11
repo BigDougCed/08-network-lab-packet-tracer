@@ -132,16 +132,19 @@ ip dhcp pool VLAN40-GUEST
  dns-server 198.51.100.10
 !
 ! ---------- ACLs ----------
+! Note: the 'log' keyword was removed from the deny lines. Packet Tracer rejects it,
+! which silently dropped the whole deny line during the paste and left both ACLs
+! permitting everything (found by the test plan, 2026-12-11). Real IOS accepts 'log'.
 ip access-list extended GUEST-IN
  remark Guests: DHCP, then internet only - nothing internal
  permit udp any any eq bootps
- deny   ip 10.20.40.0 0.0.0.255 10.20.0.0 0.0.255.255 log
+ deny   ip 10.20.40.0 0.0.0.255 10.20.0.0 0.0.255.255
  permit ip 10.20.40.0 0.0.0.255 any
 !
 ip access-list extended WAREHOUSE-IN
  remark Warehouse: no access to Office/Accounting VLAN 10
  permit udp any any eq bootps
- deny   ip 10.20.30.0 0.0.0.255 10.20.10.0 0.0.0.255 log
+ deny   ip 10.20.30.0 0.0.0.255 10.20.10.0 0.0.0.255
  permit ip 10.20.30.0 0.0.0.255 any
 !
 end
