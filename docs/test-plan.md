@@ -14,11 +14,11 @@
 | 10 | SSH allowed from IT | Office PC | `ssh -l netadmin 10.20.99.2` | Login prompt | ✅ banner + `SW1>` · [screenshot](../screenshots/ssh-acl.png) |
 | 11 | SSH blocked from Sales | Sales PC | `ssh -l netadmin 10.20.99.2` | Connection refused | ✅ "Connection refused by remote host" · [screenshot](../screenshots/ssh-acl.png) |
 | 12 | Telnet disabled | Office PC | `telnet 10.20.99.2` | Refused | ✅ TCP opens, then "closed by foreign host" with no login prompt (Packet Tracer's behaviour for `transport input ssh`) · [screenshot](../screenshots/ssh-acl.png) |
-| 13 | Trunks | SW1 | `show interfaces trunk` | Gi0/1, Gi0/2 trunking, native 999, allowed VLANs as configured | ☐ |
+| 13 | Trunks | SW1 | `show interfaces trunk` | Gi0/1, Gi0/2 trunking, native 999, allowed VLANs as configured | ✅ Gi0/1 allows 10,20,30,40,50,99,999 (to R1); Gi0/2 allows 30,40,99,999 (to SW2); native 999 on both |
 | 14 | Port-security | SW1 | Connect a 3rd device via hub on Fa0/2 | `show port-security interface fa0/2` → violation count increases, 3rd device has no access | ☐ |
 | 15 | BPDU Guard | SW1 | Connect a switch to Fa0/3 | Port goes **err-disabled** | ☐ |
 | 16 | Rogue DHCP blocked | SW1 | Server-PT with DHCP on Fa0/5 (VLAN 10) | PCs still get addresses from R1 | ☐ |
-| 17 | Unused port | SW1 | Connect PC to Fa0/22 | No link (administratively down) | ☐ |
+| 17 | Unused port | SW1 | Connect PC to Fa0/22 | No link (administratively down) | ✅ `show ip interface brief`: Fa0/22 administratively down / down |
 
 Fill in the *Result* column and add screenshots of tests 4, 5, 9, 11 and 15.
 
