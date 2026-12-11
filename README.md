@@ -76,7 +76,7 @@ The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fix
 - [x] Guest-PC: ping to Office-PC1 (10.20.10.21) is blocked by R1 ("Destination host unreachable" from 10.20.40.1), while `http://www.example.lab` still loads → [ping](screenshots/guest-acl-ping.png) · [web](screenshots/guest-acl-web.png)
 - [x] Warehouse-PC1: ping to the office is blocked, ping to NW-DC01 (10.20.50.10) works → [screenshot](screenshots/warehouse-acl.png)
 - [x] `show access-lists` on R1: both `deny` lines count matches (4 each), which proves the ACLs did the blocking → [screenshot](screenshots/acl-matches.png). See the [test plan](docs/test-plan.md#finding-acl-deny-lines-silently-dropped) for why this check mattered.
-- [ ] SSH from Office PC to SW1 works, from Sales PC is refused → `screenshots/ssh-acl.png`
+- [x] SSH to SW1 (10.20.99.2): Office-PC1 gets the login banner and `SW1>`; Sales-PC1 gets "Connection refused by remote host"; telnet from Office-PC1 is closed at once without a login prompt → [screenshot](screenshots/ssh-acl.png)
 - [ ] The `.pkt` file → `Northwind-Network.pkt`
 
 ## Skills shown
