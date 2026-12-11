@@ -35,3 +35,9 @@
 **Fix.** Both ACLs were deleted and re-created without `log` ([configs/R1.txt](../configs/R1.txt) updated). After a retest, tests 5 and 7 fail as designed, and both `deny` lines count 4 matches each (test 9).
 
 **Lesson.** A passing test does not prove the control works. Check the ACL counters, and read the router's output after pasting a config.
+
+## Cleanup after tests 14–16
+
+The temporary devices were deleted, but SW1 still held their **sticky MAC addresses**: two on Fa0/3 (test PCs), one on Fa0/4 (test switch) and one on Fa0/5 (rogue server). Those desk ports would have refused a real PC later. In Packet Tracer, turning port-security off and on again did not clear them. Removing each entry with `no switchport port-security mac-address sticky <MAC>` did. Afterwards `show port-security address` listed only the four real PCs (Fa0/1, Fa0/2, Fa0/9, Fa0/10), and Fa0/4 was brought back from err-disabled with `shutdown` / `no shutdown`.
+
+**Lesson:** sticky MACs outlive the device. When a desk PC is replaced, its old entry must be removed, or the new PC is blocked. This is a common help-desk ticket.
