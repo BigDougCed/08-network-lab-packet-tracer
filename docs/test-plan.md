@@ -16,7 +16,7 @@
 | 12 | Telnet disabled | Office PC | `telnet 10.20.99.2` | Refused | ✅ TCP opens, then "closed by foreign host" with no login prompt (Packet Tracer's behaviour for `transport input ssh`) · [screenshot](../screenshots/ssh-acl.png) |
 | 13 | Trunks | SW1 | `show interfaces trunk` | Gi0/1, Gi0/2 trunking, native 999, allowed VLANs as configured | ✅ Gi0/1 allows 10,20,30,40,50,99,999 (to R1); Gi0/2 allows 30,40,99,999 (to SW2); native 999 on both |
 | 14 | Port-security | SW1 | Hub with 3 PCs on a free office port (Fa0/3 used) | `show port-security interface fa0/3` → violation count increases, 3rd device has no access | ✅ 2 sticky MACs, 21 violations by PC3 (00E0.A361.7DDD), PC3 stuck on 169.254.x.x · [screenshot](../screenshots/port-security.png) |
-| 15 | BPDU Guard | SW1 | Connect a switch to Fa0/3 | Port goes **err-disabled** | ☐ |
+| 15 | BPDU Guard | SW1 | Connect a 2960 switch to a free office port (Fa0/4 used) | Port goes **err-disabled** | ✅ `show interfaces fa0/4`: down, line protocol down (err-disabled) · [screenshot](../screenshots/bpdu-guard.png) |
 | 16 | Rogue DHCP blocked | SW1 | Server-PT with DHCP on Fa0/5 (VLAN 10) | PCs still get addresses from R1 | ☐ |
 | 17 | Unused port | SW1 | Connect PC to Fa0/22 | No link (administratively down) | ✅ `show ip interface brief`: Fa0/22 administratively down / down |
 
