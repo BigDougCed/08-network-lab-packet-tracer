@@ -77,6 +77,8 @@ The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fix
 - [x] Warehouse-PC1: ping to the office is blocked, ping to NW-DC01 (10.20.50.10) works → [screenshot](screenshots/warehouse-acl.png)
 - [x] `show access-lists` on R1: both `deny` lines count matches (4 each), which proves the ACLs did the blocking → [screenshot](screenshots/acl-matches.png). See the [test plan](docs/test-plan.md#finding-acl-deny-lines-silently-dropped) for why this check mattered.
 - [x] SSH to SW1 (10.20.99.2): Office-PC1 gets the login banner and `SW1>`; Sales-PC1 gets "Connection refused by remote host"; telnet from Office-PC1 is closed at once without a login prompt → [screenshot](screenshots/ssh-acl.png)
+- [x] Switch security on SW1: port-security blocks a 3rd device ([screenshot](screenshots/port-security.png)), BPDU Guard err-disables a port with a foreign switch ([screenshot](screenshots/bpdu-guard.png)), DHCP snooping ignores a rogue DHCP server ([screenshot](screenshots/rogue-dhcp.png))
+- [x] All 17 tests of the [test plan](docs/test-plan.md) passed
 - [ ] The `.pkt` file → `Northwind-Network.pkt`
 
 ## Skills shown

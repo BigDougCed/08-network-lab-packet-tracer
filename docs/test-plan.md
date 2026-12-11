@@ -17,10 +17,10 @@
 | 13 | Trunks | SW1 | `show interfaces trunk` | Gi0/1, Gi0/2 trunking, native 999, allowed VLANs as configured | ✅ Gi0/1 allows 10,20,30,40,50,99,999 (to R1); Gi0/2 allows 30,40,99,999 (to SW2); native 999 on both |
 | 14 | Port-security | SW1 | Hub with 3 PCs on a free office port (Fa0/3 used) | `show port-security interface fa0/3` → violation count increases, 3rd device has no access | ✅ 2 sticky MACs, 21 violations by PC3 (00E0.A361.7DDD), PC3 stuck on 169.254.x.x · [screenshot](../screenshots/port-security.png) |
 | 15 | BPDU Guard | SW1 | Connect a 2960 switch to a free office port (Fa0/4 used) | Port goes **err-disabled** | ✅ `show interfaces fa0/4`: down, line protocol down (err-disabled) · [screenshot](../screenshots/bpdu-guard.png) |
-| 16 | Rogue DHCP blocked | SW1 | Server-PT with DHCP on Fa0/5 (VLAN 10) | PCs still get addresses from R1 | ☐ |
+| 16 | Rogue DHCP blocked | SW1 | Server-PT with DHCP on Fa0/5 (VLAN 10) | PCs still get addresses from R1 | ✅ rogue server (192.168.66.0/24 pool) on Fa0/5: Office-PC1 renews twice and still gets 10.20.10.21 / gw 10.20.10.1 from R1; snooping on VLANs 10–40, only Gi0/1 and Gi0/2 trusted · [screenshot](../screenshots/rogue-dhcp.png) |
 | 17 | Unused port | SW1 | Connect PC to Fa0/22 | No link (administratively down) | ✅ `show ip interface brief`: Fa0/22 administratively down / down |
 
-Fill in the *Result* column and add screenshots of tests 4, 5, 9, 11 and 15.
+**Status 2026-12-11: all 17 tests passed.** Tests 14–16 used temporary devices (hub with 3 PCs, a second 2960, a rogue DHCP server), which were removed again afterwards.
 
 ## Finding: ACL deny lines silently dropped
 
