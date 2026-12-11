@@ -2,15 +2,15 @@
 
 | # | Test | From | Command / action | Expected | Result |
 |---|---|---|---|---|---|
-| 1 | DHCP works per VLAN | Every PC | `ipconfig` | IP in the right subnet, gateway .1, DNS 10.20.50.10 (guest: 198.51.100.10) | ☐ |
+| 1 | DHCP works per VLAN | Every PC | `ipconfig` | IP in the right subnet, gateway .1, DNS 10.20.50.10 (guest: 198.51.100.10) | ✅ all 7 PCs, right pools |
 | 2 | Inter-VLAN routing | Sales PC | `ping 10.20.10.21` | Success | ☐ |
-| 3 | Internet via NAT | Office PC | Browser `http://www.example.lab` | Page loads | ☐ |
-| 4 | NAT table | R1 | `show ip nat translations` | Entries with inside 10.20.x.x → 203.0.113.2 | ☐ |
-| 5 | Guest isolation | Guest laptop | `ping 10.20.10.21` | **Fails** (ACL GUEST-IN) | ☐ |
-| 6 | Guest internet | Guest laptop | Browser `http://www.example.lab` | Page loads | ☐ |
-| 7 | Warehouse ↛ Office | Warehouse PC | `ping 10.20.10.21` | **Fails** (ACL WAREHOUSE-IN) | ☐ |
-| 8 | Warehouse → Servers | Warehouse PC | `ping 10.20.50.10` | Success | ☐ |
-| 9 | ACL counters | R1 | `show access-lists` | Matches on deny lines from tests 5 and 7 | ☐ |
+| 3 | Internet via NAT | Office PC | Browser `http://www.example.lab` | Page loads | ✅ [screenshot](../screenshots/office-web.png) |
+| 4 | NAT table | R1 | `show ip nat translations` | Entries with inside 10.20.x.x → 203.0.113.2 | ✅ 10.20.10.21 → 203.0.113.2 · [screenshot](../screenshots/nat.png) |
+| 5 | Guest isolation | Guest laptop | `ping 10.20.10.21` | **Fails** (ACL GUEST-IN) | ✅ unreachable from 10.20.40.1 · [screenshot](../screenshots/guest-acl-ping.png) |
+| 6 | Guest internet | Guest laptop | Browser `http://www.example.lab` | Page loads | ✅ [screenshot](../screenshots/guest-acl-web.png) |
+| 7 | Warehouse ↛ Office | Warehouse PC | `ping 10.20.10.21` | **Fails** (ACL WAREHOUSE-IN) | ✅ (after fix, see below) · [screenshot](../screenshots/warehouse-acl.png) |
+| 8 | Warehouse → Servers | Warehouse PC | `ping 10.20.50.10` | Success | ✅ TTL 127 · [screenshot](../screenshots/warehouse-acl.png) |
+| 9 | ACL counters | R1 | `show access-lists` | Matches on deny lines from tests 5 and 7 | ✅ 4 matches on each deny line · [screenshot](../screenshots/acl-matches.png) |
 | 10 | SSH allowed from IT | Office PC | `ssh -l netadmin 10.20.99.2` | Login prompt | ☐ |
 | 11 | SSH blocked from Sales | Sales PC | `ssh -l netadmin 10.20.99.2` | Connection refused | ☐ |
 | 12 | Telnet disabled | Office PC | `telnet 10.20.99.2` | Refused | ☐ |
@@ -21,3 +21,17 @@
 | 17 | Unused port | SW1 | Connect PC to Fa0/22 | No link (administratively down) | ☐ |
 
 Fill in the *Result* column and add screenshots of tests 4, 5, 9, 11 and 15.
+
+## Finding: ACL deny lines silently dropped
+
+**Date:** 2026-12-11 · **Found by:** test 7
+
+**Symptom.** Warehouse-PC1 could ping Office-PC1, although `WAREHOUSE-IN` should block it.
+
+**Diagnosis.** `show access-lists` showed only two lines in `WAREHOUSE-IN`: the DHCP permit and the final `permit ip 10.20.30.0 … any`. The `deny` line was missing. `GUEST-IN` had the same gap. So test 5 (guest ping blocked) had passed for a different reason, not because of the ACL.
+
+**Cause.** The original config ended both deny lines with the `log` keyword. Packet Tracer does not accept `log` there, so the whole line was rejected during the paste. The error message scrolled past unnoticed. Real Cisco IOS accepts `log`.
+
+**Fix.** Both ACLs were deleted and re-created without `log` ([configs/R1.txt](../configs/R1.txt) updated). After a retest, tests 5 and 7 fail as designed, and both `deny` lines count 4 matches each (test 9).
+
+**Lesson.** A passing test does not prove the control works. Check the ACL counters, and read the router's output after pasting a config.

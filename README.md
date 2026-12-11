@@ -73,7 +73,9 @@ The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fix
 - [x] Inter-VLAN routing: Office-PC1 → NW-DC01 (10.20.50.10), TTL 127 = one router hop
 - [x] Office-PC1 opens `http://www.example.lab` on the "internet" server → [screenshot](screenshots/office-web.png)
 - [x] `show ip nat translations` after browsing: 10.20.10.21 → 203.0.113.2 (PAT) → [screenshot](screenshots/nat.png)
-- [ ] Guest PC: ping to 10.20.10.x fails, web page on 198.51.100.10 works → `screenshots/guest-acl.png`
+- [x] Guest-PC: ping to Office-PC1 (10.20.10.21) is blocked by R1 ("Destination host unreachable" from 10.20.40.1), while `http://www.example.lab` still loads → [ping](screenshots/guest-acl-ping.png) · [web](screenshots/guest-acl-web.png)
+- [x] Warehouse-PC1: ping to the office is blocked, ping to NW-DC01 (10.20.50.10) works → [screenshot](screenshots/warehouse-acl.png)
+- [x] `show access-lists` on R1: both `deny` lines count matches (4 each), which proves the ACLs did the blocking → [screenshot](screenshots/acl-matches.png). See the [test plan](docs/test-plan.md#finding-acl-deny-lines-silently-dropped) for why this check mattered.
 - [ ] SSH from Office PC to SW1 works, from Sales PC is refused → `screenshots/ssh-acl.png`
 - [ ] The `.pkt` file → `Northwind-Network.pkt`
 
