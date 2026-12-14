@@ -65,6 +65,11 @@ All four were broken on purpose in the lab, diagnosed with `show` commands and f
 ## Packet captures (Wireshark)
 Two annotated captures from the Windows 11 VM: the **DHCP handshake** (Release → Discover → Offer → Request → ACK, with the options inside the Offer) and a **DNS lookup** of www.microsoft.com (A + AAAA queries, a CNAME chain to Akamai). Each one ends with a table of what a *broken* capture would look like and which fault it points to → [docs/wireshark.md](docs/wireshark.md).
 
+## End-user KB articles
+Short self-help guides written for staff, not for IT, each with a German summary and an IT note that links to the matching fault:
+- [KB-NET-001: "I have no network"](docs/kb/KB-NET-001-no-network.md): cable, colleagues, reconnect, read the IP address, restart
+- [KB-NET-002: Websites don't open](docs/kb/KB-NET-002-websites-dont-load.md): typo, second browser, `ipconfig /flushdns`, what to tell IT
+
 ## Windows client troubleshooting
 The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fixed** (wrong static IP, wrong gateway, wrong DNS, no DHCP/APIPA, firewall, proxy, duplicate IP, hosts file), each with before/after screenshots and a bottom-up troubleshooting flowchart, plus [`Test-NetworkHealth.ps1`](scripts/Test-NetworkHealth.ps1), which runs all the checks in one go and prints a PASS/WARN/FAIL report for the ticket → [docs/windows-client](docs/windows-client/README.md).
 
