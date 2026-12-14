@@ -3,7 +3,6 @@
 <p align="center"><img src="https://img.shields.io/badge/Cisco_IOS-1BA0D7?style=flat-square&logo=cisco&logoColor=white" alt="Cisco IOS"> <img src="https://img.shields.io/badge/Packet_Tracer-1BA0D7?style=flat-square&logo=cisco&logoColor=white" alt="Packet Tracer"></p>
 
 > [!IMPORTANT]
-> **Status: in progress.** The design and documentation are prepared, but this project is not built in my lab yet. I'm adding real results and screenshots as I complete each part (target: December 2026).
 > *DE: In Arbeit – Ergebnisse und Screenshots folgen.*
 
 > [!NOTE]
@@ -89,7 +88,7 @@ The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fix
 - [x] SSH to SW1 (10.20.99.2): Office-PC1 gets the login banner and `SW1>`; Sales-PC1 gets "Connection refused by remote host"; telnet from Office-PC1 is closed at once without a login prompt → [screenshot](screenshots/ssh-acl.png)
 - [x] Switch security on SW1: port-security blocks a 3rd device ([screenshot](screenshots/port-security.png)), BPDU Guard err-disables a port with a foreign switch ([screenshot](screenshots/bpdu-guard.png)), DHCP snooping ignores a rogue DHCP server ([screenshot](screenshots/rogue-dhcp.png))
 - [x] All 17 tests of the [test plan](docs/test-plan.md) passed
-- [ ] The `.pkt` file → `Northwind-Network.pkt`
+- [x] The finished lab → [`Northwind-Network.pkt`](Northwind-Network.pkt): open it in Cisco Packet Tracer (free with a Cisco Networking Academy account). Device logins use the lab placeholders from the configs (`CHANGE_ME_*`), never real passwords
 
 ## Skills shown
 VLANs & 802.1Q trunking · inter-VLAN routing · DHCP · NAT/PAT · standard & extended ACLs · port-security · STP PortFast/BPDU Guard · DHCP snooping · SSH hardening · structured network troubleshooting (OSI bottom-up)
