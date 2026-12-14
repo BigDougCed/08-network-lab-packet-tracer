@@ -62,6 +62,9 @@ All four were broken on purpose in the lab, diagnosed with `show` commands and f
 | [T3](docs/troubleshooting.md#t3--port-dead-after-someone-plugged-in-a-small-switch-or-a-hub) | Port dead after someone plugged in a hub or switch | Port-security / BPDU Guard | `show port-security interface`, `show interfaces fa0/4` |
 | [T4](docs/troubleshooting.md#t4--websites-dont-load-but-ping-to-an-ip-works) | Ping to IP works, websites don't load | Wrong DNS server in DHCP pool | `nslookup`, `ipconfig /all` |
 
+## Packet captures (Wireshark)
+Two annotated captures from the Windows 11 VM: the **DHCP handshake** (Release → Discover → Offer → Request → ACK, with the options inside the Offer) and a **DNS lookup** of www.microsoft.com (A + AAAA queries, a CNAME chain to Akamai). Each one ends with a table of what a *broken* capture would look like and which fault it points to → [docs/wireshark.md](docs/wireshark.md).
+
 ## Windows client troubleshooting
 The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fixed** (wrong static IP, wrong gateway, wrong DNS, no DHCP/APIPA, firewall, proxy, duplicate IP, hosts file), each with before/after screenshots and a bottom-up troubleshooting flowchart, plus [`Test-NetworkHealth.ps1`](scripts/Test-NetworkHealth.ps1), which runs all the checks in one go and prints a PASS/WARN/FAIL report for the ticket → [docs/windows-client](docs/windows-client/README.md).
 
