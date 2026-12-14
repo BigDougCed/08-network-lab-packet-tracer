@@ -66,11 +66,29 @@ Notes: Packet Tracer drops ICMP NAT entries after about a minute, so ping and ch
 
 ---
 
-## T3 – Port dead after someone plugged in a small switch
-**Break it:** connect a 2960 to SW1 Fa0/3 (BPDU Guard), or 3+ PCs via a hub to Fa0/4 with violation mode `shutdown`.
+## T3 – Port dead after someone plugged in a small switch (or a hub)
+**Status:** ✅ reproduced 2026-12-11 (during tests 14 and 15 of the [test plan](test-plan.md))
+
+**Break it:** a hub with 3 PCs on SW1 Fa0/3 (port-security, max. 2 MACs, violation mode `restrict`), and a 2960 switch on Fa0/4 (BPDU Guard).
 
 | Step | Command | Finding |
 |---|---|---|
+| 1 | 3rd PC behind the hub: IP Configuration | Stuck on 169.254.125.223, no DHCP |
+| 2 | SW1: `show port-security interface fa0/3` | 2 sticky MACs, violation count 21, last source = the 3rd PC's MAC; log lines `%PORT_SECURITY-2-PSECURE_VIOLATION` · [screenshot](../screenshots/port-security.png) |
+| 3 | SW1: `show interfaces fa0/4` | `down, line protocol is down (err-disabled)` → BPDU Guard shut the port · [screenshot](../screenshots/bpdu-guard.png) |
+
+**Fix:** remove the unauthorised device, then
+```
+interface fa0/4
+ shutdown
+ no shutdown
+```
+and remove stale sticky MACs with `no switchport port-security mac-address sticky <MAC>` (see the cleanup section of the [test plan](test-plan.md)).
+(Optional: `errdisable recovery cause bpduguard` + `errdisable recovery interval 300` for automatic recovery.)
+
+**Lesson:** the security feature worked as designed. Talk to the user about why private switches are not allowed, and document it in the ticket.
+
+---|---|---|
 | 1 | SW1: `show interfaces status err-disabled` | Fa0/3 err-disabled, reason *bpduguard* |
 | 2 | SW1: `show port-security interface fa0/4` | Violation count > 0, last source MAC |
 | 3 | SW1: `show logging` | `%SPANTREE-2-BLOCK_BPDUGUARD` / `%PORT_SECURITY-2-PSECURE_VIOLATION` |
@@ -87,14 +105,17 @@ interface fa0/3
 ---
 
 ## T4 – Websites don't load, but ping to an IP works
-**Break it:** on R1 `ip dhcp pool VLAN20-SALES` → `dns-server 10.20.50.99`; Sales PC `ipconfig /release` + `/renew`.
+**Status:** ✅ reproduced 2026-12-14
+
+**Break it:** on R1 `ip dhcp pool VLAN20-SALES` → `dns-server 10.20.50.99`; Sales-PC1 `ipconfig /release` + `/renew`.
 
 | Step | Command | Finding |
 |---|---|---|
-| 1 | Sales PC: `ping 198.51.100.10` | OK → routing and NAT fine |
-| 2 | Sales PC: `nslookup www.example.lab` | Timeout, server 10.20.50.99 |
-| 3 | Sales PC: `ipconfig /all` | DNS server **10.20.50.99** (doesn't exist) |
-| 4 | R1: `show running-config \| section dhcp` | Wrong `dns-server` in VLAN20 pool |
+| 1 | Sales-PC1: browser `http://www.example.lab` | "Host Name Unresolved" · [screenshot](../screenshots/t4-browser-fails.png) |
+| 2 | Sales-PC1: `ping 198.51.100.10` | OK → routing and NAT fine |
+| 3 | Sales-PC1: `nslookup www.example.lab` | Server 10.20.50.99, 3× "DNS request timed out" |
+| 4 | Sales-PC1: `ipconfig /all` | DHCP server 10.20.20.1 (R1) handed out DNS server **10.20.50.99**, which doesn't exist · [screenshot](../screenshots/t4-diagnosis.png) |
 
-**Fix:** `dns-server 10.20.50.10` in the pool, PC renews the lease.
-**Lesson:** "IP works, names don't" = DNS. Same pattern as ticket [INC-1004](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad/blob/main/tickets/INC-1004-wrong-dns.md), there caused by a manual setting on the client.
+**Fix:** `dns-server 10.20.50.10` in the VLAN20-SALES pool, then `ipconfig /release` + `/renew` on the PC. nslookup now answers 198.51.100.10 via 10.20.50.10 ([screenshot](../screenshots/t4-fixed-cmd.png)) and the page loads ([screenshot](../screenshots/t4-fixed-browser.png)).
+
+**Lesson:** "IP works, names don't" = DNS. `ipconfig /all` shows *who* handed out the wrong value: here the DHCP server, so the fix belongs on R1, not on each PC. Same pattern as ticket [INC-1004](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad/blob/main/tickets/INC-1004-wrong-dns.md), where a manual setting on the client caused it.

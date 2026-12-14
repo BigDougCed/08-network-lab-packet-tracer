@@ -53,12 +53,14 @@ flowchart TB
 Build guide: [docs/build-guide.md](docs/build-guide.md) · Test plan: [docs/test-plan.md](docs/test-plan.md)
 
 ## Troubleshooting scenarios
+All four were broken on purpose in the lab, diagnosed with `show` commands and fixed, with before/after screenshots.
+
 | # | Symptom | Cause | Key commands |
 |---|---|---|---|
-| [T1](docs/troubleshooting.md#t1--new-sales-pc-gets-169254xx) | New Sales PC gets 169.254.x.x | Port left in VLAN 1 / VLAN missing on trunk | `show vlan brief`, `show interfaces trunk` |
-| [T2](docs/troubleshooting.md#t2--warehouse-has-no-internet-everything-internal-works) | Warehouse has no internet, internal works | `ip nat inside` missing on subinterface | `show ip nat translations`, `show run int g0/0.30` |
-| [T3](docs/troubleshooting.md#t3--port-dead-after-someone-plugged-in-a-small-switch) | Port dead after someone plugged in a small switch | Port-security / BPDU Guard → err-disabled | `show interfaces status err-disabled`, `show port-security int` |
-| [T4](docs/troubleshooting.md#t4--websites-dont-load-but-ping-to-an-ip-works) | Ping to IP works, websites don't load | Wrong DNS server in DHCP pool | `ipconfig /all`, `show run \| sec dhcp` |
+| [T1](docs/troubleshooting.md#t1--sales-pcs-get-169254xx) | Sales PCs get 169.254.x.x | VLAN 20 removed from the trunk to R1 | `ipconfig`, `show interfaces trunk` |
+| [T2](docs/troubleshooting.md#t2--warehouse-has-no-internet-everything-internal-works) | Warehouse has no internet, internal works | `ip nat inside` missing on subinterface | ping comparison, `show ip nat translations`, `show running-config` |
+| [T3](docs/troubleshooting.md#t3--port-dead-after-someone-plugged-in-a-small-switch-or-a-hub) | Port dead after someone plugged in a hub or switch | Port-security / BPDU Guard | `show port-security interface`, `show interfaces fa0/4` |
+| [T4](docs/troubleshooting.md#t4--websites-dont-load-but-ping-to-an-ip-works) | Ping to IP works, websites don't load | Wrong DNS server in DHCP pool | `nslookup`, `ipconfig /all` |
 
 ## Windows client troubleshooting
 The help desk side: **eight faults on a Windows 11 PC, broken on purpose and fixed** (wrong static IP, wrong gateway, wrong DNS, no DHCP/APIPA, firewall, proxy, duplicate IP, hosts file), each with before/after screenshots and a bottom-up troubleshooting flowchart, plus [`Test-NetworkHealth.ps1`](scripts/Test-NetworkHealth.ps1), which runs all the checks in one go and prints a PASS/WARN/FAIL report for the ticket → [docs/windows-client](docs/windows-client/README.md).
