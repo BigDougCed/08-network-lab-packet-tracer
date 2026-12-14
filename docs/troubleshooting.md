@@ -36,10 +36,25 @@ Note: Packet Tracer does not support `show interfaces <port> status`; `show vlan
 ---
 
 ## T2 – Warehouse has no internet, everything internal works
+**Status:** ✅ reproduced 2026-12-14
+
 **Break it:** on R1, `interface g0/0.30` → `no ip nat inside`.
 
 | Step | Command | Finding |
 |---|---|---|
+| 1 | Warehouse-PC1: `ping 10.20.50.10` | OK → VLAN, gateway, routing fine |
+| 2 | Warehouse-PC1: `ping 198.51.100.10` | Request timed out · [screenshot](../screenshots/t2-warehouse-pings.png) |
+| 3 | Office-PC1: same ping | OK → ISP link fine, problem is specific to VLAN 30 · [screenshot](../screenshots/t2-office-ok.png) |
+| 4 | Both PCs ping, then R1: `show ip nat translations` | Only 10.20.10.21 (Office) is translated, nothing from 10.20.30.x · [screenshot](../screenshots/t2-nat-table.png) |
+| 5 | R1: `show running-config` | Gi0/0.10 and Gi0/0.20 have `ip nat inside`, **Gi0/0.30 does not** · [screenshot](../screenshots/t2-config-missing-nat.png) |
+
+**Fix:** `ip nat inside` on Gi0/0.30. Warehouse-PC1 now reaches 198.51.100.10 ([screenshot](../screenshots/t2-fixed-ping.png)), and the NAT table shows 10.20.30.21 → 203.0.113.2 ([screenshot](../screenshots/t2-fixed-nat.png)).
+
+**Lesson:** compare a working and a broken segment; the difference points to the cause.
+
+Notes: Packet Tracer drops ICMP NAT entries after about a minute, so ping and check the table straight after. `show running-config interface …` is not supported in Packet Tracer; page through `show running-config` instead.
+
+---|---|---|
 | 1 | Warehouse PC: `ping 10.20.50.10` | OK → VLAN, gateway, routing fine |
 | 2 | Warehouse PC: `ping 198.51.100.10` | Fails |
 | 3 | Office PC: same ping | OK → ISP link fine, problem is specific to VLAN 30 |
