@@ -2,9 +2,6 @@
 
 <p align="center"><img src="https://img.shields.io/badge/Cisco_IOS-1BA0D7?style=flat-square&logo=cisco&logoColor=white" alt="Cisco IOS"> <img src="https://img.shields.io/badge/Packet_Tracer-1BA0D7?style=flat-square&logo=cisco&logoColor=white" alt="Packet Tracer"></p>
 
-> [!IMPORTANT]
-> *DE: In Arbeit – Ergebnisse und Screenshots folgen.*
-
 > [!NOTE]
 > **Kurzfassung (DE):** Firmennetz der fiktiven *Northwind Handel GmbH* in **Cisco Packet Tracer**: 6 VLANs (Büro, Vertrieb, Lager, Gäste, Server, Management), Inter-VLAN-Routing (Router-on-a-Stick), DHCP, NAT ins Internet, ACLs (Gäste-WLAN und Lager vom Büronetz getrennt), Port-Security, DHCP-Snooping und SSH-Zugang. Dazu **4 dokumentierte Fehlerszenarien** mit Analyse per `show`-Befehlen. Alle Konfigurationen liegen als Textdateien im Repo.
 
