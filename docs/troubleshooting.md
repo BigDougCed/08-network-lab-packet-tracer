@@ -4,11 +4,27 @@ Method: **bottom-up through the OSI layers**. Physical/link → VLAN → IP/gate
 
 ---
 
-## T1 – New Sales PC gets 169.254.x.x
-**Break it:** on SW1, `interface fa0/16` → `switchport access vlan 1` (or remove VLAN 20 from the trunk: `switchport trunk allowed vlan remove 20` on Gi0/1).
+## T1 – Sales PCs get 169.254.x.x
+**Status:** ✅ reproduced 2026-12-14
+
+**Break it:** on SW1, remove VLAN 20 from the trunk to R1: `interface gi0/1` → `switchport trunk allowed vlan remove 20`.
+(Alternative: put a single port into the wrong VLAN with `switchport access vlan 1`.)
 
 | Step | Command | Finding |
 |---|---|---|
+| 1 | Sales-PC1: `ipconfig /renew`, `ipconfig` | "DHCP request failed", then **169.254.114.150**, no gateway → no DHCP reply · [screenshot](../screenshots/t1-broken-apipa.png) |
+| 2 | Other VLANs (Office, Warehouse) | Still working → the problem is specific to VLAN 20 |
+| 3 | SW1: `show interfaces trunk` | Gi0/1 allows `10,30,40,50,99,999`: **VLAN 20 missing**, so Sales frames never reach R1 and its DHCP pool · [screenshot](../screenshots/t1-trunk-missing-vlan20.png) |
+
+**Fix:** `switchport trunk allowed vlan add 20` on Gi0/1, then `ipconfig /renew` on the PC → 10.20.20.22 / gateway 10.20.20.1, ping to NW-DC01 OK · [screenshot](../screenshots/t1-fixed.png)
+
+⚠️ Use **`add`**. `switchport trunk allowed vlan 20` without it replaces the whole list, and every other department goes offline.
+
+**Lesson:** an APIPA address almost always means "no DHCP reply", so check the VLAN path (access port, trunk) before blaming the DHCP server.
+
+Note: Packet Tracer does not support `show interfaces <port> status`; `show vlan brief` and `show interfaces trunk` do the job.
+
+---|---|---|
 | 1 | PC: `ipconfig` | 169.254.x.x → no DHCP answer |
 | 2 | SW1: `show interfaces fa0/16 status` | Link up, **VLAN 1** instead of 20 |
 | 3 | SW1: `show vlan brief` | Fa0/16 listed under VLAN 1 |
